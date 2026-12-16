@@ -7,3 +7,6 @@ class Greeting {
         return sayHello(platform.name)
     }
 }
+
+fun sayHello(to: String): String =
+    "Hello, $to!"

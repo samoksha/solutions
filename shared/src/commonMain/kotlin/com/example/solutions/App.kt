@@ -23,7 +23,7 @@ import solutions.shared.generated.resources.compose_multiplatform
 @Preview
 fun App() {
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
+        /*var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -44,6 +44,7 @@ fun App() {
                     Text("Compose: $greeting")
                 }
             }
-        }
+        }*/
+        AppNavHost()
     }
 }
