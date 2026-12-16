@@ -1,4 +1,4 @@
-package com.example.solutions
+package com.example.solutions.core
 
 interface Platform {
     val name: String

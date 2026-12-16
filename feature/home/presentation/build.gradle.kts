@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.kotlinSerialization) // якщо маршрути Navigation 3 @Serializable тут
 }
 
 kotlin {
@@ -14,10 +13,14 @@ kotlin {
         namespace = "com.example.solutions.feature.home.presentation"
         compileSdk = libs.versions.android.compileSdk.get().toInt()
         minSdk = libs.versions.android.minSdk.get().toInt()
+        androidResources {
+            enable = true
+        }
     }
 
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":feature:home:domain"))
             implementation(project(":core"))
 
             // Compose Multiplatform
@@ -27,6 +30,13 @@ kotlin {
             implementation(libs.compose.components.resources)
             implementation(libs.compose.ui)
             implementation(libs.compose.uiToolingPreview)
+
+            implementation(libs.jetbrains.lifecycle.runtime.compose)
+
+            implementation(libs.napier)
+
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.compose.viewmodel)
         }
     }
 }

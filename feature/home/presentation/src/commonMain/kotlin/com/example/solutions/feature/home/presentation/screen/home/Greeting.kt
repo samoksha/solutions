@@ -1,4 +1,6 @@
-package com.example.solutions
+package com.example.solutions.feature.home.presentation.screen.home
+
+import com.example.solutions.core.getPlatform
 
 class Greeting {
     private val platform = getPlatform()

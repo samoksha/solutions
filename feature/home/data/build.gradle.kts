@@ -16,9 +16,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-//            implementation(projects.feature.home.domain)
-
-//            implementation(libs.koin.core)
+            implementation(project(":feature:home:domain"))
 
             implementation(libs.kotlinx.serialization.json)
         }

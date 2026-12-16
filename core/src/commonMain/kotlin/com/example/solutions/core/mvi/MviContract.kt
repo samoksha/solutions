@@ -1,4 +1,4 @@
-package com.samos.artha.core.mvi
+package com.example.solutions.core.mvi
 
 /**
  * MVI State is a data model that stores information about current state of UI components

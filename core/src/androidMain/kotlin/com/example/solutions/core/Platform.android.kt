@@ -1,4 +1,4 @@
-package com.example.solutions
+package com.example.solutions.core
 
 import android.os.Build
 

@@ -47,6 +47,9 @@ kotlin {
             implementation(libs.compose.uiTooling)
         }
         commonMain.dependencies {
+            implementation(project(":core"))
+            implementation(project(":feature:home:presentation"))
+
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)
@@ -56,8 +59,10 @@ kotlin {
 
             implementation(libs.kotlinx.serialization.json)
 
-            implementation(libs.jetbrains.navigation3.ui)
-            implementation(libs.jetbrains.lifecycle.viewmodel.nav3)
+            implementation(libs.napier)
+
+            //implementation(libs.jetbrains.navigation3.ui)
+            //implementation(libs.jetbrains.lifecycle.viewmodel.nav3)
 
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)

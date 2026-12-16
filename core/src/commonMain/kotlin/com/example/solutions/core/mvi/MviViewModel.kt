@@ -1,4 +1,4 @@
-package com.samos.artha.core.mvi
+package com.example.solutions.core.mvi
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,26 +7,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * [MviViewModel] is a class that is responsible for preparing and managing the data for
- * an [MviComponent]. A [MviViewModel] is always created in association with a scope of [MviComponent] and will
- * be retained as long as the scope is alive.
+ * Base MVI [ViewModel] that manages UI state and handles screen business logic across configuration changes.
  *
- * In other words, this means that a ViewModel will not be destroyed if its owner is destroyed for a
- * configuration change (e.g. rotation). The new owner instance just re-connects to the existing model.
+ * Follows a unidirectional data flow:
+ * - Exposes persistent UI state via [state] ([S]).
+ * - Receives user actions via [handleIntent] ([I]).
+ * - Emits one-off side effects via [effect] ([E]).
  *
- * The purpose of the ViewModel is to acquire and keep the [MviState] that is necessary for rendering
- * [MviComponent] by to observing changes in the state.
- *
- * [MviViewModel]'s only responsibility is to manage the data for the UI. It should never access
- * your Composable components hierarchy or hold a reference back to the Activity.
+ * Must not hold references to UI components, Composables, or lifecycle owners.
  */
 abstract class MviViewModel<S : MviState, I : MviIntent, E : MviEffect> : ViewModel() {
 

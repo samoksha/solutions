@@ -9,7 +9,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            // наприклад, kotlinx-coroutines-core
+            // e.g.: implementation(libs.kotlinx.coroutines.core)
         }
     }
 }
