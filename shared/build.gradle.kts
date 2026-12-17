@@ -48,6 +48,7 @@ kotlin {
         }
         commonMain.dependencies {
             implementation(project(":core"))
+            implementation(project(":feature:auth:presentation"))
             implementation(project(":feature:home:presentation"))
 
             implementation(libs.compose.runtime)
@@ -61,11 +62,12 @@ kotlin {
 
             implementation(libs.napier)
 
-            //implementation(libs.jetbrains.navigation3.ui)
-            //implementation(libs.jetbrains.lifecycle.viewmodel.nav3)
+            implementation(libs.jetbrains.nav3.ui)
+            implementation(libs.jetbrains.lifecycle.viewmodel.nav3)
 
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)
+            implementation(libs.koin.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
