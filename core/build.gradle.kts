@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidMultiplatformLibrary)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -17,6 +18,7 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.jetbrains.lifecycle.viewmodel)
             implementation(libs.kotlinx.coroutines.core)
+            api(libs.jetbrains.nav3.ui)
         }
     }
 }

@@ -4,7 +4,7 @@ import com.example.solutions.feature.home.presentation.screen.home.viewmodel.Hom
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 
-val HomePresentationModule = module {
+val homePresentationModule = module {
 
     //single<CoroutineScope> { AppCoroutineScope() } // Alive during whole app lifecycle
 

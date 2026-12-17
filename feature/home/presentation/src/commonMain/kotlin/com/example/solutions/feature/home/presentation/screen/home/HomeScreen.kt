@@ -6,24 +6,24 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.koin.compose.viewmodel.koinViewModel
-import com.example.solutions.feature.home.presentation.screen.home.viewmodel.HomeViewModel
-import com.example.solutions.feature.home.presentation.screen.home.viewmodel.HomeState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.solutions.feature.home.presentation.screen.home.viewmodel.HomeIntent
+import com.example.solutions.feature.home.presentation.screen.home.viewmodel.HomeState
+import com.example.solutions.feature.home.presentation.screen.home.viewmodel.HomeViewModel
 import org.jetbrains.compose.resources.painterResource
+import org.koin.compose.viewmodel.koinViewModel
 import solutions.feature.home.presentation.generated.resources.Res
 import solutions.feature.home.presentation.generated.resources.compose_multiplatform
 
@@ -53,8 +53,9 @@ fun HomeScreenContent(
         var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
+                .padding(innerPadding)
+                //.safeContentPadding()
+                .background(MaterialTheme.colorScheme.tertiaryContainer)
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
